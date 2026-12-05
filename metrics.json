@@ -1,0 +1,531 @@
+{
+ "rows": 10194,
+ "orders": 8549,
+ "customers": 5044,
+ "date_min": "2024-01-02",
+ "date_max": "2025-12-31",
+ "avg_lt": 4.29,
+ "late_sla": 15.7,
+ "delay5": 48.8,
+ "routes": 196,
+ "states": 59,
+ "sales": 141783.63,
+ "gp": 93442.8,
+ "margin": 65.9,
+ "modes": {
+  "Same Day": {
+   "n": 547.0,
+   "lt": 0.384,
+   "late": 0.024,
+   "sales": 7113.67,
+   "gp": 4700.73,
+   "cost": 2412.94,
+   "units": 1975.0,
+   "share": 5.366,
+   "cost_per_ship": 4.411,
+   "sales_per_ship": 13.005,
+   "margin": 66.08
+  },
+  "First Class": {
+   "n": 1548.0,
+   "lt": 2.548,
+   "late": 0.524,
+   "sales": 21319.39,
+   "gp": 14011.09,
+   "cost": 7308.3,
+   "units": 5724.0,
+   "share": 15.185,
+   "cost_per_ship": 4.721,
+   "sales_per_ship": 13.772,
+   "margin": 65.72
+  },
+  "Second Class": {
+   "n": 1979.0,
+   "lt": 3.572,
+   "late": 0.278,
+   "sales": 27860.22,
+   "gp": 18306.52,
+   "cost": 9553.7,
+   "units": 7546.0,
+   "share": 19.413,
+   "cost_per_ship": 4.828,
+   "sales_per_ship": 14.078,
+   "margin": 65.708
+  },
+  "Standard Class": {
+   "n": 6120.0,
+   "lt": 5.316,
+   "late": 0.036,
+   "sales": 85490.35,
+   "gp": 56424.46,
+   "cost": 29065.89,
+   "units": 23409.0,
+   "share": 60.035,
+   "cost_per_ship": 4.749,
+   "sales_per_ship": 13.969,
+   "margin": 66.001
+  }
+ },
+ "regions": [
+  {
+   "Region": "Atlantic",
+   "n": 2986,
+   "lt": 4.239,
+   "late": 0.157
+  },
+  {
+   "Region": "Gulf",
+   "n": 1620,
+   "lt": 4.298,
+   "late": 0.14
+  },
+  {
+   "Region": "Interior",
+   "n": 2335,
+   "lt": 4.382,
+   "late": 0.164
+  },
+  {
+   "Region": "Pacific",
+   "n": 3253,
+   "lt": 4.274,
+   "late": 0.159
+  }
+ ],
+ "regions_std": {
+  "Atlantic": 5.268,
+  "Gulf": 5.324,
+  "Interior": 5.299,
+  "Pacific": 5.37
+ },
+ "route_min": 3.36,
+ "route_max": 5.04,
+ "top_routes": [
+  {
+   "Route": "Lot's O' Nuts -> Ontario",
+   "n": 28,
+   "lt": 3.36,
+   "sd": 1.19,
+   "late_pct": 3.6,
+   "efficiency": 100.0
+  },
+  {
+   "Route": "Lot's O' Nuts -> Rhode Island",
+   "n": 30,
+   "lt": 3.57,
+   "sd": 1.77,
+   "late_pct": 20.0,
+   "efficiency": 87.5
+  },
+  {
+   "Route": "Wicked Choccy's -> Ohio",
+   "n": 189,
+   "lt": 3.8,
+   "sd": 1.97,
+   "late_pct": 14.8,
+   "efficiency": 73.7
+  },
+  {
+   "Route": "Lot's O' Nuts -> Ohio",
+   "n": 262,
+   "lt": 3.82,
+   "sd": 1.99,
+   "late_pct": 19.8,
+   "efficiency": 72.6
+  },
+  {
+   "Route": "Wicked Choccy's -> Connecticut",
+   "n": 31,
+   "lt": 3.87,
+   "sd": 2.38,
+   "late_pct": 12.9,
+   "efficiency": 69.4
+  },
+  {
+   "Route": "Wicked Choccy's -> Ontario",
+   "n": 30,
+   "lt": 3.9,
+   "sd": 0.99,
+   "late_pct": 0.0,
+   "efficiency": 67.7
+  },
+  {
+   "Route": "Lot's O' Nuts -> Massachusetts",
+   "n": 76,
+   "lt": 3.91,
+   "sd": 1.62,
+   "late_pct": 19.7,
+   "efficiency": 67.2
+  },
+  {
+   "Route": "Wicked Choccy's -> Colorado",
+   "n": 70,
+   "lt": 3.91,
+   "sd": 1.43,
+   "late_pct": 11.4,
+   "efficiency": 66.8
+  },
+  {
+   "Route": "Secret Factory -> California",
+   "n": 31,
+   "lt": 3.97,
+   "sd": 1.68,
+   "late_pct": 12.9,
+   "efficiency": 63.7
+  },
+  {
+   "Route": "Lot's O' Nuts -> Connecticut",
+   "n": 47,
+   "lt": 4.0,
+   "sd": 2.12,
+   "late_pct": 21.3,
+   "efficiency": 61.7
+  }
+ ],
+ "bottom_routes": [
+  {
+   "Route": "Wicked Choccy's -> Oregon",
+   "n": 43,
+   "lt": 4.72,
+   "sd": 1.83,
+   "late_pct": 11.6,
+   "efficiency": 18.8
+  },
+  {
+   "Route": "Lot's O' Nuts -> Alabama",
+   "n": 34,
+   "lt": 4.74,
+   "sd": 1.54,
+   "late_pct": 23.5,
+   "efficiency": 18.0
+  },
+  {
+   "Route": "Lot's O' Nuts -> Utah",
+   "n": 29,
+   "lt": 4.76,
+   "sd": 1.33,
+   "late_pct": 34.5,
+   "efficiency": 16.6
+  },
+  {
+   "Route": "Lot's O' Nuts -> Tennessee",
+   "n": 109,
+   "lt": 4.76,
+   "sd": 1.57,
+   "late_pct": 14.7,
+   "efficiency": 16.4
+  },
+  {
+   "Route": "Lot's O' Nuts -> Oklahoma",
+   "n": 41,
+   "lt": 4.78,
+   "sd": 1.93,
+   "late_pct": 12.2,
+   "efficiency": 15.3
+  },
+  {
+   "Route": "Lot's O' Nuts -> New Jersey",
+   "n": 65,
+   "lt": 4.89,
+   "sd": 1.68,
+   "late_pct": 12.3,
+   "efficiency": 8.6
+  },
+  {
+   "Route": "Wicked Choccy's -> Tennessee",
+   "n": 67,
+   "lt": 4.91,
+   "sd": 1.38,
+   "late_pct": 9.0,
+   "efficiency": 7.5
+  },
+  {
+   "Route": "Wicked Choccy's -> Minnesota",
+   "n": 45,
+   "lt": 4.91,
+   "sd": 1.96,
+   "late_pct": 31.1,
+   "efficiency": 7.5
+  },
+  {
+   "Route": "Lot's O' Nuts -> Minnesota",
+   "n": 43,
+   "lt": 5.0,
+   "sd": 1.41,
+   "late_pct": 14.0,
+   "efficiency": 2.2
+  },
+  {
+   "Route": "Wicked Choccy's -> Indiana",
+   "n": 54,
+   "lt": 5.04,
+   "sd": 1.62,
+   "late_pct": 16.7,
+   "efficiency": 0.0
+  }
+ ],
+ "fastest_states": [
+  {
+   "State/Province": "Ontario",
+   "n": 58,
+   "resid": -1.13,
+   "lt": 3.64,
+   "late": 0.02
+  },
+  {
+   "State/Province": "British Columbia",
+   "n": 22,
+   "resid": -0.43,
+   "lt": 4.73,
+   "late": 0.0
+  },
+  {
+   "State/Province": "Idaho",
+   "n": 21,
+   "resid": -0.41,
+   "lt": 4.05,
+   "late": 0.19
+  },
+  {
+   "State/Province": "New Hampshire",
+   "n": 27,
+   "resid": -0.4,
+   "lt": 4.0,
+   "late": 0.11
+  },
+  {
+   "State/Province": "Nebraska",
+   "n": 38,
+   "resid": -0.33,
+   "lt": 3.82,
+   "late": 0.13
+  },
+  {
+   "State/Province": "Louisiana",
+   "n": 42,
+   "resid": -0.32,
+   "lt": 3.48,
+   "late": 0.17
+  },
+  {
+   "State/Province": "Pennsylvania",
+   "n": 587,
+   "resid": -0.19,
+   "lt": 4.21,
+   "late": 0.16
+  },
+  {
+   "State/Province": "Colorado",
+   "n": 182,
+   "resid": -0.16,
+   "lt": 4.01,
+   "late": 0.12
+  }
+ ],
+ "slowest_states": [
+  {
+   "State/Province": "Indiana",
+   "n": 149,
+   "resid": 0.2,
+   "lt": 4.71,
+   "late": 0.19
+  },
+  {
+   "State/Province": "Nevada",
+   "n": 39,
+   "resid": 0.29,
+   "lt": 4.59,
+   "late": 0.15
+  },
+  {
+   "State/Province": "Oklahoma",
+   "n": 66,
+   "resid": 0.31,
+   "lt": 4.71,
+   "late": 0.11
+  },
+  {
+   "State/Province": "Utah",
+   "n": 53,
+   "resid": 0.36,
+   "lt": 4.66,
+   "late": 0.28
+  },
+  {
+   "State/Province": "Missouri",
+   "n": 66,
+   "resid": 0.41,
+   "lt": 4.5,
+   "late": 0.39
+  },
+  {
+   "State/Province": "Minnesota",
+   "n": 89,
+   "resid": 0.43,
+   "lt": 4.96,
+   "late": 0.24
+  },
+  {
+   "State/Province": "New Mexico",
+   "n": 37,
+   "resid": 0.45,
+   "lt": 5.14,
+   "late": 0.22
+  },
+  {
+   "State/Province": "Alberta",
+   "n": 26,
+   "resid": 0.7,
+   "lt": 5.08,
+   "late": 0.31
+  }
+ ],
+ "factories": [
+  {
+   "Factory": "The Other Factory",
+   "n": 100,
+   "lt": 3.98,
+   "late": 0.15
+  },
+  {
+   "Factory": "Secret Factory",
+   "n": 217,
+   "lt": 4.09,
+   "late": 0.18
+  },
+  {
+   "Factory": "Lot's O' Nuts",
+   "n": 5692,
+   "lt": 4.26,
+   "late": 0.15
+  },
+  {
+   "Factory": "Wicked Choccy's",
+   "n": 4152,
+   "lt": 4.35,
+   "late": 0.16
+  },
+  {
+   "Factory": "Sugar Shack",
+   "n": 33,
+   "lt": 4.67,
+   "late": 0.15
+  }
+ ],
+ "quarterly": [
+  {
+   "quarter": "2024-03-31",
+   "n": 558,
+   "lt": 4.502,
+   "late": 0.176
+  },
+  {
+   "quarter": "2024-06-30",
+   "n": 851,
+   "lt": 4.113,
+   "late": 0.092
+  },
+  {
+   "quarter": "2024-09-30",
+   "n": 1171,
+   "lt": 4.014,
+   "late": 0.117
+  },
+  {
+   "quarter": "2024-12-31",
+   "n": 1601,
+   "lt": 3.938,
+   "late": 0.098
+  },
+  {
+   "quarter": "2025-03-31",
+   "n": 857,
+   "lt": 4.107,
+   "late": 0.147
+  },
+  {
+   "quarter": "2025-06-30",
+   "n": 1302,
+   "lt": 4.427,
+   "late": 0.189
+  },
+  {
+   "quarter": "2025-09-30",
+   "n": 1668,
+   "lt": 4.492,
+   "late": 0.194
+  },
+  {
+   "quarter": "2025-12-31",
+   "n": 2186,
+   "lt": 4.558,
+   "late": 0.197
+  }
+ ],
+ "top10_route_share": 50.2,
+ "worst_states_late": [
+  {
+   "State/Province": "Missouri",
+   "n": 66,
+   "late": 0.394,
+   "lt": 4.5
+  },
+  {
+   "State/Province": "Utah",
+   "n": 53,
+   "late": 0.283,
+   "lt": 4.66
+  },
+  {
+   "State/Province": "Alabama",
+   "n": 61,
+   "late": 0.279,
+   "lt": 4.328
+  },
+  {
+   "State/Province": "Minnesota",
+   "n": 89,
+   "late": 0.236,
+   "lt": 4.955
+  },
+  {
+   "State/Province": "New Mexico",
+   "n": 37,
+   "late": 0.216,
+   "lt": 5.135
+  },
+  {
+   "State/Province": "Washington",
+   "n": 506,
+   "late": 0.213,
+   "lt": 4.379
+  },
+  {
+   "State/Province": "Delaware",
+   "n": 96,
+   "late": 0.198,
+   "lt": 4.552
+  },
+  {
+   "State/Province": "Illinois",
+   "n": 492,
+   "late": 0.193,
+   "lt": 4.445
+  },
+  {
+   "State/Province": "Indiana",
+   "n": 149,
+   "late": 0.188,
+   "lt": 4.711
+  },
+  {
+   "State/Province": "Massachusetts",
+   "n": 135,
+   "late": 0.185,
+   "lt": 4.17
+  }
+ ],
+ "corr_lt_margin": 0.01,
+ "canada_rows": 200,
+ "chocolate_share": 96.6
+}
