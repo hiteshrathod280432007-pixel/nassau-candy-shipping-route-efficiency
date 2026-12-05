@@ -1,14 +1,15 @@
 """
-Nassau Candy Distributor — Factory-to-Customer Shipping Route Efficiency
+Nassau Candy Distributor ‚Äî Factory-to-Customer Shipping Route Efficiency
 Streamlit dashboard (single-file). Run:  streamlit run app.py
 """
 import numpy as np
 import pandas as pd
+from pathlib import Path
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-st.set_page_config(page_title="Nassau Candy · Route Efficiency", page_icon="🚚",
+st.set_page_config(page_title="Nassau Candy ¬∑ Route Efficiency", page_icon="üöö",
                    layout="wide", initial_sidebar_state="expanded")
 
 TEAL = "#0f766e"; TEAL_L = "#9fc9c4"; CLAY = "#e76f51"; INK = "#1f2933"; MUTED = "#6b7785"
@@ -26,9 +27,12 @@ ABBR = {
 
 @st.cache_data(show_spinner=False)
 def load_data(path="data/nassau_clean.csv"):
-    df = pd.read_csv(path, parse_dates=["Order Date", "Ship Date"])
+    p = Path(path)
+    if not p.exists():
+        p = Path(__file__).resolve().parent / path
+    df = pd.read_csv(p, parse_dates=["Order Date", "Ship Date"])
     df["SLA Days"] = df["Ship Mode"].map(SLA)
-    df["Route"] = df["Factory"] + " → " + df["State/Province"]
+    df["Route"] = df["Factory"] + " ‚Üí " + df["State/Province"]
     return df
 
 df = load_data()
@@ -101,7 +105,7 @@ def show(fig, height=340):
     st.plotly_chart(style_fig(fig, height), width="stretch")
 
 st.title("Factory-to-Customer Shipping Route Efficiency")
-st.caption("Nassau Candy Distributor · order lines, corrected lead time · built from the supplied dataset")
+st.caption("Nassau Candy Distributor ¬∑ order lines, corrected lead time ¬∑ built from the supplied dataset")
 
 # ---------------- KPI row ----------------
 c1, c2, c3, c4, c5 = st.columns(5)
@@ -109,7 +113,7 @@ kpi(c1, "Shipments", f"{len(f):,}", f"{f['Order ID'].nunique():,} orders")
 kpi(c2, "Avg lead time", f"{f['Lead Time'].mean():.2f} d", f"median {f['Lead Time'].median():.0f} d")
 kpi(c3, "SLA miss rate", f"{f['SLA Miss'].mean()*100:.1f}%",
     ("mode-specific" if threshold is None else f">{threshold} d rule"))
-kpi(c4, "Routes", f"{f['Route'].nunique()}", "factory → state")
+kpi(c4, "Routes", f"{f['Route'].nunique()}", "factory ‚Üí state")
 kpi(c5, "Gross margin", f"{f['Gross Profit'].sum()/f['Sales'].sum()*100:.1f}%",
     f"${f['Sales'].sum():,.0f} sales")
 
@@ -139,7 +143,7 @@ with tab1:
                           showgrid=False))
         show(fig)
 
-    st.subheader("Priority lanes — high volume and slow")
+    st.subheader("Priority lanes ‚Äî high volume and slow")
     g = (f.groupby("Route").agg(Shipments=("Row ID", "count"), Lead=("Lead Time", "mean"),
                                 Miss=("SLA Miss", "mean")).reset_index())
     if len(g) >= 4:
@@ -150,7 +154,7 @@ with tab1:
         pri = pri.rename(columns={"Lead": "Avg lead time (d)"})[["Route", "Shipments", "Avg lead time (d)", "SLA miss %"]]
         st.dataframe(pri.head(12), width="stretch", hide_index=True,
                      column_config={"Avg lead time (d)": st.column_config.NumberColumn(format="%.2f")})
-        st.caption(f"Quadrant cut: ≥{vm:.0f} shipments and ≥{lm:.2f} days average.")
+        st.caption(f"Quadrant cut: ‚â•{vm:.0f} shipments and ‚â•{lm:.2f} days average.")
     else:
         st.info("Not enough routes under the current filters for a quadrant view.")
 
@@ -189,7 +193,7 @@ with tab2:
 
         fig = px.scatter(r, x="Shipments", y="Lead", size="Shipments", color="SLA miss %",
                          hover_name="Route", color_continuous_scale=["#cfe3e0", "#3f8f86", CLAY],
-                         log_x=True, title="Route volume vs lead time — the bottleneck quadrant",
+                         log_x=True, title="Route volume vs lead time ‚Äî the bottleneck quadrant",
                          labels={"Shipments": "Shipments (log)", "Lead": "Avg lead time (d)"})
         fig.add_vline(x=r["Shipments"].median(), line_dash="dot", line_color=MUTED)
         fig.add_hline(y=r["Lead"].median(), line_dash="dot", line_color=MUTED)
@@ -296,7 +300,7 @@ with tab4:
                                 "Margin %": st.column_config.NumberColumn(format="%.1f%%"),
                                 "Avg lead (d)": st.column_config.NumberColumn(format="%.2f"),
                                 "Cost/shipment": st.column_config.NumberColumn(format="$%.2f")})
-    st.info("First Class promises 2 days but has a median of 3 — the same as Second Class. "
+    st.info("First Class promises 2 days but has a median of 3 ‚Äî the same as Second Class. "
             "Cost per shipment and margin are nearly flat across modes.")
 
 # ================= DRILL-DOWN =================
@@ -338,7 +342,7 @@ with tab5:
 
 # ================= DATA =================
 with tab6:
-    st.caption(f"{len(f):,} of {len(df):,} rows after filters · {f['Order ID'].nunique():,} unique orders. "
+    st.caption(f"{len(f):,} of {len(df):,} rows after filters ¬∑ {f['Order ID'].nunique():,} unique orders. "
                "Ship date is rebuilt from order date plus corrected lead time; the source feed carries a multi-year offset.")
     dd = f.copy()
     dd["Ship Date"] = dd["Order Date"] + pd.to_timedelta(dd["Lead Time"], unit="D")
@@ -354,6 +358,6 @@ with tab6:
                        file_name="nassau_filtered.csv", mime="text/csv")
 
 st.markdown("---")
-st.caption("Nassau Candy Distributor · Unified Mentor · Route efficiency analysis. "
+st.caption("Nassau Candy Distributor ¬∑ Unified Mentor ¬∑ Route efficiency analysis. "
            "Lead time is the corrected order-to-ship duration; SLA miss uses each shipment's own mode promise "
            "(Same Day 1 d, First Class 2 d, Second Class 4 d, Standard 7 d).")
